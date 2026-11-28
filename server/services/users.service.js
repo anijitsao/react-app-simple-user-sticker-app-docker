@@ -28,11 +28,10 @@ const getAllUsers = async (req, res) => {
       .limit(Number(RECORDS_LIMIT_TO_FETCH))
       .toArray();
 
-    let output = data.length > 0 ? [...data] : [];
+    let output = [...data];
     sendResponse(SUCCESS, output, res);
   } catch (error) {
     let output = { message: "FAILED", error: JSON.stringify(error) };
-    console.log("Error while fetch: ", error);
     logger.info("unable to get all the users", error);
     sendResponse(SERVER_ERR, output, res);
   } finally {
