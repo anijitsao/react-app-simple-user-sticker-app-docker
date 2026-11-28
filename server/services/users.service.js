@@ -1,14 +1,14 @@
 // dependencies
 
-import { sendResponse } from "./sendResponse.js";
+import { sendResponse } from "../utils/response.utils.js";
 import {
   createConnectionToDB,
   closeConnectionToDB,
   selectDB,
-} from "./dbHelpers.js";
+} from "../utils/dbHelpers.js";
 
 // logger
-import { logger } from "./logOps.js";
+import { logger } from "../utils/logs.utils.js";
 
 const { COLLECTION_USER_STICKER, SUCCESS, SERVER_ERR } = process.env;
 
