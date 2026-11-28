@@ -34,7 +34,7 @@ body {
 
 .container {
   display: grid;
-  grid-template-rows: 300 1fr;
+  grid-template-rows: 70px 1fr;
   grid-template-columns: 1fr;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 
