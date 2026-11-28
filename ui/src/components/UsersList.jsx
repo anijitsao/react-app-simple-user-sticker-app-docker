@@ -27,12 +27,11 @@ const UsersList = () => {
     try {
       if (!userData.allUsersFetched) {
         let url = allConstants.getAllUsers.replace("{records}", currentIndex);
-        console.log("url -->", url);
         const result = await fetch(url, {
           method: allConstants.methods.GET,
         });
 
-        console.log("response is here ", result);
+        // console.log("response is here ", result);
         if (!result.ok) {
           throw new Error("Unable to fetch users");
         }
