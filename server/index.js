@@ -2,14 +2,14 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { fileURLToPath } from "url";
-import path, { dirname } from "path";
+import { fileURLToPath } from "node:url";
+import path, { dirname } from "node:path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // local file dependencies
-import userRouter from "./routes/userRoutes.js";
-import { logger } from "./helpers/logOps.js";
+import userRouter from "./routes/user.routes.js";
+import { logger } from "./utils/logs.utils.js";
 
 const app = express();
 
@@ -19,10 +19,13 @@ app.use(express.json({ type: "application/json" }));
 app.use(helmet());
 
 // serve the static pages
-app.use(express.static(path.join(__dirname, "../public/dist")));
+app.use(express.static(path.join(__dirname, "../dist")));
 
 // different routes
 app.use("/services", userRouter);
+app.use("/*splat", (req, res) => {
+  res.redirect("/");
+});
 
 // listen
 function listen() {

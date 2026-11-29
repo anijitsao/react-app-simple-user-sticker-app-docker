@@ -7,43 +7,48 @@ import Constants from "./Constants";
 import ShowUser from "./ShowUser";
 
 const UsersList = () => {
+  const allConstants = Constants();
+
   // Initial state and its modifier function
   const [userData, setUserData] = useState({
-    users: [],
-    totalUsers: 0,
-    currentIndex: 0,
     allUsers: [],
+    allUsersFetched: false,
   });
 
-  // initialize all of the Constants
-  const allConstants = Constants();
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   // when the component is mounted get all users from back end
   useEffect(() => {
     getAllUsers();
-  }, []);
+  }, [currentIndex]);
 
   // get all the users
   const getAllUsers = async () => {
     try {
-      const response = await fetch(allConstants.getAllUsers, {
-        method: allConstants.methods.GET,
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      if (!userData.allUsersFetched) {
+        let url = allConstants.getAllUsers.replace("{records}", currentIndex);
+        const result = await fetch(url, {
+          method: allConstants.methods.GET,
+        });
 
-      const responseJSON = await response.json();
-      console.log("response is here ", responseJSON);
-      const allUsers = [...responseJSON];
+        // console.log("response is here ", result);
+        if (!result.ok) {
+          throw new Error("Unable to fetch users");
+        }
+        let response = await result.json();
 
-      // fill the users array of the state
-      setUserData({
-        ...userData,
-        totalUsers: allUsers.length,
-        currentIndex: allConstants.permissibleUsersToShow,
-        allUsers,
-      });
+        // use call back style to stop the stale state problems
+        setUserData(function (prevState) {
+          return {
+            ...prevState,
+            allUsers:
+              prevState.allUsers[0]?._id !== response[0]?._id
+                ? [...prevState.allUsers, ...response]
+                : [...prevState.allUsers],
+            allUsersFetched: response.length === 0,
+          };
+        });
+      }
     } catch (error) {
       console.log("Some Error occurred...", error);
     }
@@ -53,25 +58,20 @@ const UsersList = () => {
     const { scrollHeight, scrollTop, clientHeight } = e.target;
     const bottom = scrollHeight - parseInt(scrollTop) - clientHeight;
     // fixing for Chrome
-    if (bottom <= 1) {
+    if (bottom <= 2) {
       console.log("Bottom reached");
       loadMoreUsers();
     }
   };
 
   const loadMoreUsers = () => {
-    if (userData.currentIndex < userData.totalUsers) {
+    if (!userData.allUsersFetched) {
       // update the current index
-      setUserData({
-        ...userData,
-        currentIndex:
-          userData.currentIndex + allConstants.permissibleUsersToShow,
-      });
+      setCurrentIndex(currentIndex + allConstants.permissibleUsersToShow);
     }
   };
 
-  // copying predefined number of users from the state
-  const users = userData.allUsers.slice(0, userData.currentIndex);
+  const users = userData.allUsers;
 
   return (
     <section className="users-list" onScroll={handleScroll}>

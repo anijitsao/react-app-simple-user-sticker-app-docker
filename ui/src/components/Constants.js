@@ -5,7 +5,7 @@ const Constants = () => {
 		// base url
 		url,
 		// other APIs urls
-		getAllUsers: `${url}/getallusers`,
+		getAllUsers: `${url}/get-all-users/{records}`,
 
 		// all HTTP verbs
 		methods: {
