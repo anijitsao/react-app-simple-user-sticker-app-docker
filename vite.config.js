@@ -11,14 +11,4 @@ export default defineConfig({
   preview: {
     port: 8080,
   },
-  test: {
-    environment: "jsdom",
-    coverage: {
-      enabled: true,
-      provider: "v8",
-      reporter: ["text", "html"],
-      include: ["src/**/*.{js,jsx}"], // Only track coverage for your source files
-      exclude: ["src/index.jsx"],
-    },
-  },
 });
