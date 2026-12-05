@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
         provider: "v8",
         reporter: ["text", "html"],
         include: ["ui/src/**/*.{js,jsx}", "server/**/*.js"], // Only track coverage for your source files
-        exclude: ["ui/src/index.jsx", "server/index.js"],
+        exclude: ["ui/src/index.jsx", "server/index.js", "server/lib/mongo.client.js"],
       },
       projects: [
         {
