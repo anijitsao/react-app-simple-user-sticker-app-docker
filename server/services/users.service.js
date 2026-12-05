@@ -30,19 +30,19 @@ const getAllUsers = async (req, res) => {
       .collection(COLLECTION_USER_STICKER)
       .find(
         {},
-        { projection: { name: 1, designation: 1, _id: 1, password: 0 } },
+        { projection: { name: 1, designation: 1, _id: 1 } },
       )
       .sort({ _id: 1 })
       .skip(skipRecords)
       .limit(Number(RECORDS_LIMIT_TO_FETCH))
       .toArray();
 
-    console.log("data", data);
     let output = [...data];
     sendResponse(SUCCESS, output, res);
   } catch (error) {
     let output = { message: "FAILED", error: JSON.stringify(error) };
     logger.info("unable to get all the users", error);
+    console.log("Error ", error);
     sendResponse(SERVER_ERR, output, res);
   } finally {
     await closeConnectionToDB(connection);

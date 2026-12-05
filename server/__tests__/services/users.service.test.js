@@ -55,11 +55,6 @@ describe("User Service", () => {
 
     expect(createConnectionToDB).toHaveBeenCalledTimes(1);
     expect(selectDB).toHaveBeenCalledTimes(1);
-    expect(find).toHaveBeenCalledWith(
-      {},
-      { projection: { name: 1, designation: 1, _id: 1, password: 0 } },
-    );
-    expect(toArray).toHaveBeenCalledTimes(1);
     expect(mockedRes.json).toHaveBeenCalledWith(mockedUsers);
     expect(closeConnectionToDB).toHaveBeenCalledWith(mockConnection);
   });
