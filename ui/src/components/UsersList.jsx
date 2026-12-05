@@ -74,7 +74,11 @@ const UsersList = () => {
   const users = userData.allUsers;
 
   return (
-    <section className="users-list" onScroll={handleScroll}>
+    <section
+      className="users-list"
+      onScroll={handleScroll}
+      data-testid="users-list-container"
+    >
       {users?.length > 0
         ? users.map((user) => {
             return <ShowUser {...user} key={user._id} />;

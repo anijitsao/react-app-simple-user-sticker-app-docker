@@ -5,8 +5,8 @@ export default defineConfig({
   root: "ui",
   plugins: [react()],
   build: {
-    outDir: '../dist',
-    emptyOutDir: true
+    outDir: "../dist",
+    emptyOutDir: true,
   },
   preview: {
     port: 8080,

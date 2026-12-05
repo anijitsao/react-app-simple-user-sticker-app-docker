@@ -1,25 +1,15 @@
 // local dependencies
-import { MongoClient, ObjectId } from "../lib/mongo.client.js";
 
-const { URI_TO_CONNECT_MONGODB, DB_NAME } = process.env;
-
-const createConnectionToDB = () => {
-  return new MongoClient(URI_TO_CONNECT_MONGODB);
+const createConnectionToDB = (dbClient, url) => {
+  return new dbClient(url);
 };
 
-const closeConnectionToDB = async (dbClient) => {
-  await dbClient.close();
+const closeConnectionToDB = async (connection) => {
+  await connection.close();
 };
 
-const selectDB = (dbClient, dbName = DB_NAME) => {
-  return dbClient.db(dbName);
+const selectDB = (connection, dbName) => {
+  return connection.db(dbName);
 };
 
-const convertToObjectId = (strId) => new ObjectId(strId);
-
-export {
-  createConnectionToDB,
-  closeConnectionToDB,
-  selectDB,
-  convertToObjectId,
-};
+export { createConnectionToDB, closeConnectionToDB, selectDB };

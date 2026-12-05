@@ -1,0 +1,13 @@
+services:
+  user-sticker-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: user-sticker-server-image
+    container_name: user-sticker-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    restart: unless-stopped
