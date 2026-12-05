@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # base image name
-FROM node
+FROM node:26-alpine
 
 # working directory
 WORKDIR /app
@@ -13,4 +13,4 @@ RUN npm install
 COPY . .
 
 # run the application
-CMD ["npm", "run", "server"]
+CMD ["npm", "run", "start"]

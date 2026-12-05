@@ -10,11 +10,11 @@ This is a _responsive web application_ for viewing in both Mobile and Desktop.
 
 Back end is implemented using [Node JS](https://nodejs.org/en/docs), [Express JS](https://expressjs.com/en/api.html) and [MongoDB Atlas](https://www.mongodb.com/cloud/atlas). [Docker](https://docs.docker.com/language/nodejs/build-images/) is used to _containerize_ the application.
 
-![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Express JS](https://img.shields.io/badge/Express_JS-5.3.0-006D41?logo=express) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-7.9.1-green?logo=mongodb) ![React JS](https://img.shields.io/badge/React_JS-19.3.1-61DAFB?logo=react) ![Vitest](https://img.shields.io/badge/Vitest-5.1.1-00FF74?logo=vitest) ![Vite](https://img.shields.io/badge/Vite-8.3.8-9135FF?logo=vite) ![HTML5](https://img.shields.io/badge/HTML-5.0.0-E34826?logo=html5) ![CSS3](https://img.shields.io/badge/CSS-3.0.0-663399?logo=css&logoColor=00B265) ![pino](https://img.shields.io/badge/pino-10.4.0-687634?logo=pino&logoColor=687634) ![Docker](https://img.shields.io/badge/Docker-29.9.3-2496ED?logo=docker&logoColor=00B265) ![Coverage](https://img.shields.io/badge/Coverage-95%25-brightgreen?logo=codecov) 
+![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Express JS](https://img.shields.io/badge/Express_JS-5.3.0-006D41?logo=express) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-7.9.1-green?logo=mongodb) ![React JS](https://img.shields.io/badge/React_JS-19.3.1-61DAFB?logo=react) ![Vitest](https://img.shields.io/badge/Vitest-5.1.1-00FF74?logo=vitest) ![Vite](https://img.shields.io/badge/Vite-8.3.8-9135FF?logo=vite) ![HTML5](https://img.shields.io/badge/HTML-5.0.0-E34826?logo=html5) ![CSS3](https://img.shields.io/badge/CSS-3.0.0-663399?logo=css&logoColor=00B265) ![pino](https://img.shields.io/badge/pino-10.4.0-687634?logo=pino&logoColor=687634) ![Docker](https://img.shields.io/badge/Docker-29.9.3-2496ED?logo=docker&logoColor=00B265) ![Coverage](https://img.shields.io/badge/Coverage-95%25-brightgreen?logo=codecov)
 
 ## Features
 
-1. Code is rewritten with latest version of [React JS](https://react.dev/learn) and [Node JS](https://nodejs.org/en/docs/).
+1. Code is rewritten with latest version of [React JS](https://react.dev/learn) and [Node JS](https://nodejs.org/en/docs/). To see [React Server Components](https://react.dev/reference/rsc/server-components) based changes please check [RSC](https://github.com/anijitsao/react-app-simple-user-sticker-app-docker/tree/RSC) branch.
 2. Latest features of JavaScript i.e. **ESNext** is used.
 
 <br/>
@@ -32,22 +32,6 @@ Back end is implemented using [Node JS](https://nodejs.org/en/docs), [Express JS
 7. [Pino](https://getpino.io/#/) logging is added.
 8. API call is done using [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 9. **Test Cases** are written using [Vitest](https://vitest.dev/guide/) and [Supertest](https://www.npmjs.com/package/supertest).
-
-<!---
-<ul>
-  <li> This is Simple set of Authentication APIs </li>
-  <li> All the common features like <strong>use creation, email validation, login, checking for authenticity of the user</strong> is implemented</li>
-</ul>
-
-
-
-<ul>
- <li><b>Forget password</b> feature is implemented </li>
- <li><b>Reset password</b> as well as email id feature is added </li>
- <li>All the user details, email id, password is stored in a file <code>server/userlist.json</code>. <b>All the passwords are encrypted</b>.</li>
-</ul>
-
--->
 
 ## Installation
 
@@ -86,6 +70,35 @@ $ sudo docker rm user-sticker-app
 $ sudo docker rmi user-sticker-server-image
 ```
 
+To use `compose.yaml` or simply docker compose, please use the following commands
+
+```shell
+# build and start the container
+$ sudo docker compose up --build -d
+
+# verification to check everything is fine
+$ sudo docker compose ps
+
+# check the logs
+$ sudo docker compose logs --tail=20
+
+# stop and remove the container
+$ sudo docker compose down
+```
+
+And if you prefer to run and see the same _without Docker_ please use the following commands.
+
+```shell
+$ cd react-app-simple-user-sticker-app-docker
+
+# install using npm
+$ npm install
+
+# start the app
+$ npm start
+
+```
+
 Open the web browser and type`http://localhost:3000` in the address bar to load the application.
 
 _tested with latest versions of <img src="screenshots/chrome.png" width="20px" title="Google Chrome">[Google Chrome](https://www.google.com/chrome/) and <img src="screenshots/firefox.png" width="25px" title="Mozilla Firefox">[Mozilla Firefox](https://www.mozilla.org/en-US/firefox/new/)_
@@ -100,7 +113,7 @@ Desktop as well as Mobile version of the screenshots are given side by side.
  <img src="screenshots/desktop 1.png" width="590px" title="initial screen"/>
  <img src="screenshots/mobile 1.png" width="230px" title="initial screen"/> 
 </p>
- 
+
  <p> After scrolling to the bottom <br/> 
  <img src="screenshots/desktop 2.png" width="590px" title="After scrolling to the bottom  screen"/>
  <img src="screenshots/mobile 2.png" width="230px" title="After scrolling to the bottom  screen"/> 
