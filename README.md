@@ -20,7 +20,7 @@ Back end is implemented using [Node JS](https://nodejs.org/en/docs), [Express JS
 <br/>
 
 3. This is Full Stack Simple Users Sticker Application.
-4. All the users details are stored in the [MongoDB Atlas](https://www.mongodb.com/cloud/atlas). This example uses a _free/ shared_ account. **So Please use it wisely**.
+4. All the users details are stored in the [MongoDB Atlas](https://www.mongodb.com/cloud/atlas). This example uses a _free/ shared_ account. You can either have one account or use local installation of the same.
 
 <br/>
 
