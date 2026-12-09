@@ -21,7 +21,7 @@ const getAllUsers = async (skipRecords) => {
     // db call
     const data = await db
       .collection(COLLECTION_USER_STICKER)
-      .find({})
+      .find({}, { projection: { name: 1, designation: 1, _id: 1 } })
       .sort({ _id: 1 })
       .skip(skipRecords)
       .limit(Number(RECORDS_LIMIT_TO_FETCH))
