@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "bcrypt-ts": "^9.0.3",
+    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.9.0",
     "next": "^16.4.6",
     "pino": "^10.4.0",
