@@ -1,12 +1,12 @@
 "use client";
 
 export default function Authenticate({ isAuthenticated }) {
-  const authenticate = async () => {
+  const fetchToken = async () => {
     try {
-      console.log("button clicked");
       const url = `${process.env.NEXT_PUBLIC_BASE_URL_SERVICE}/authenticate`;
       const response = await fetch(url, {
         method: "POST",
+        cache: "no-cache", // prevent use of stale tokens through cache
       });
 
       if (!response.ok) {
@@ -15,7 +15,7 @@ export default function Authenticate({ isAuthenticated }) {
 
       const { data } = await response.json();
       localStorage.setItem("jwt", data.token);
-      console.log("localStorage acc", localStorage.getItem("max"));
+      location.reload();
     } catch (err) {
       console.log("Error while fetching JWT", err);
     }
@@ -30,7 +30,7 @@ export default function Authenticate({ isAuthenticated }) {
       ) : (
         <button
           className="authenticate-button authenticate-failure"
-          onClick={authenticate}
+          onClick={fetchToken}
         >
           Authenticate
         </button>

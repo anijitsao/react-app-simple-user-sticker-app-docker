@@ -17,21 +17,27 @@ const UsersList = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState("Loading users...");
 
   // when the component is mounted get all users from back end
   useEffect(() => {
-    getAllUsers();
     const token = localStorage.getItem("jwt");
+    getAllUsers(token);
     setIsAuthenticated(Boolean(token));
   }, [currentIndex]);
 
   // get all the users
-  const getAllUsers = async () => {
+  const getAllUsers = async (token) => {
     try {
       if (!userData.allUsersFetched) {
-        const response = await fetchUsers(currentIndex);
+        const response = await fetchUsers(currentIndex, token);
 
         console.log("response is here ", response);
+
+        // handle unauthenticated cases
+        if (response?.status == 401) {
+          throw new Error(response.message);
+        }
 
         // use call back style to stop the stale state problems
         setUserData(function (prevState) {
@@ -47,6 +53,8 @@ const UsersList = () => {
       }
     } catch (error) {
       console.log("Some Error occurred...", error);
+      setIsAuthenticated(false);
+      setLoadingMessage(error.message);
     }
   };
 
@@ -80,7 +88,7 @@ const UsersList = () => {
         ? users.map((user) => {
             return <UserCard {...user} key={user._id} />;
           })
-        : "Loading users..."}
+        : loadingMessage}
     </section>
   );
 };

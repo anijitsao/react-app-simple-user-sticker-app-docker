@@ -141,6 +141,12 @@ body {
     .container {
         width: 90vw;
     }
+
+    .authenticate-button {
+        padding: 3px;
+        font-size: 9px;
+        height: 1rem;
+    }
 }
 
 /* scrollbar related */
