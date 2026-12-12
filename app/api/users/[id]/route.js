@@ -11,8 +11,7 @@ export async function GET(req, context) {
   } catch (err) {
     return sendResponse(process.env.NOT_FOUND, {
       error: {
-        message: "Unable to fetch users",
-        error: err.message,
+        message: err.message,
       },
     });
   }

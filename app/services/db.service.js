@@ -30,9 +30,8 @@ const getAllUsers = async (skipRecords) => {
     let output = data.length > 0 ? [...data] : [];
     return output;
   } catch (error) {
-    let output = { message: "FAILED", error: JSON.stringify(error) };
-    logger.error("unable to get all the users", error);
-    return output;
+    logger.error(`${error.name}: ${error.message}`);
+    throw new Error(`${error.name}: ${error.message}`);
   } finally {
     await closeConnectionToDB(dbClient);
   }
