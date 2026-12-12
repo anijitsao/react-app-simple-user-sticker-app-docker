@@ -6,6 +6,7 @@ import UserCard from "./UserCard";
 
 // server functions
 import { fetchUsers } from "../actions/user.actions";
+import Authenticate from "./Authenticate";
 
 const UsersList = () => {
   // Initial state and its modifier function
@@ -15,10 +16,13 @@ const UsersList = () => {
   });
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // when the component is mounted get all users from back end
   useEffect(() => {
     getAllUsers();
+    const token = localStorage.getItem("jwt");
+    setIsAuthenticated(Boolean(token));
   }, [currentIndex]);
 
   // get all the users
@@ -71,6 +75,7 @@ const UsersList = () => {
 
   return (
     <section className="users-list" onScroll={handleScroll}>
+      <Authenticate isAuthenticated={isAuthenticated} />
       {users?.length > 0
         ? users.map((user) => {
             return <UserCard {...user} key={user._id} />;
