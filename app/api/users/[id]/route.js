@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import { getAllUsers } from "services/db.service";
 import { sendResponse } from "utils/response.utils";
 
