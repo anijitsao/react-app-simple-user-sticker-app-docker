@@ -1,5 +1,4 @@
-import { serialize } from "mongodb";
-import { NextResponse } from "next/server";
+import { sendResponse } from "utils/response.utils";
 
 // server functions or Route Handlers in Next JS
 export function GET(req) {
@@ -9,10 +8,7 @@ export function GET(req) {
     queryParams[key] = value;
   });
 
-  return NextResponse.json(
-    { data: { message: "API reached", queryParams } },
-    {
-      status: 200,
-    },
-  );
+  return sendResponse(process.env.SUCCESS, {
+    data: { message: "API reached", queryParams },
+  });
 }

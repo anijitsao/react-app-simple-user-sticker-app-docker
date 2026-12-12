@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAllUsers } from "services/db.service";
+import { sendResponse } from "utils/response.utils";
 
 // server functions or Route Handlers in Next JS
 export async function GET(req, context) {
@@ -7,15 +8,9 @@ export async function GET(req, context) {
     const pathParams = await context.params;
     const users = await getAllUsers(Number(pathParams.id));
 
-    console.log("All users", users);
-    return NextResponse.json(
-      { data: { users } },
-      {
-        status: 200,
-      },
-    );
+    return sendResponse(process.env.SUCCESS, { data: { users } });
   } catch (err) {
-    return NextResponse.json({
+    return sendResponse(process.env.NOT_FOUND, {
       error: {
         message: "Unable to fetch users",
         error: err.message,
