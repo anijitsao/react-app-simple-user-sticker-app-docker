@@ -14,6 +14,14 @@ export function verifyToken(token) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     return decoded;
   } catch (err) {
-    return new Error("Token is Expired. Please Authenticate the user.");
+    throw {
+      name: "JWTError",
+      message: "Token is Expired. Please Authenticate the user.",
+    };
   }
+}
+
+export function extractToken(authHeader) {
+  const token = authHeader.replace("Bearer ", "");
+  return token;
 }

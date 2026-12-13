@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 // components
 import UserCard from "./UserCard";
 
-// server functions
-import { fetchUsers } from "../actions/user.actions";
+// Server Actions
+// import { fetchUsers } from "../actions/user.actions";
 import Authenticate from "./Authenticate";
+
+// Route Handler approach
+import { fetchData } from "utils/api.utils";
 
 const UsersList = () => {
   // Initial state and its modifier function
@@ -30,8 +33,18 @@ const UsersList = () => {
   const getAllUsers = async (token) => {
     try {
       if (!userData.allUsersFetched) {
-        const response = await fetchUsers(currentIndex, token);
+        // uncomment the following line and its import at top for using Server Actions
+        // const response = await fetchUsers(currentIndex, token);
 
+        // using Route Handler way
+        const result = await fetchData(`/users/${currentIndex}`, "GET", token);
+        if (!result.ok) {
+          const errorDetails = await result.json();
+          throw new Error(errorDetails?.error.message || result.statusText);
+        }
+        let response = await result.json();
+
+        response = response?.data?.users || [];
         console.log("response is here ", response);
 
         // handle unauthenticated cases
@@ -80,7 +93,6 @@ const UsersList = () => {
 
   // copying predefined number of users from the state
   const users = userData.allUsers;
-
   return (
     <section className="users-list" onScroll={handleScroll}>
       <Authenticate isAuthenticated={isAuthenticated} />

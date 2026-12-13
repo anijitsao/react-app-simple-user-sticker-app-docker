@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
-export function sendResponse(status, data, contentType = "application/json") {
+export function sendResponse(status, data) {
   return NextResponse.json(data, {
-    status,
-    headers: {
-      "content-type": contentType,
-    },
+    status: Number(status),
   });
 }
