@@ -133,6 +133,26 @@ body {
     cursor: pointer;
 }
 
+.error-message {
+    color: #d53636;
+    padding: 1rem;
+}
+
+.error-image {
+    place-self: center;
+    justify-self: center;
+}
+
+.global-error-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+}
+
+.global-error-heading {
+    font-size: 3rem;
+}
+
 @media screen and (max-width: 500px) {
     body {
         font-size: var(--font-small);
@@ -146,6 +166,10 @@ body {
         padding: 3px;
         font-size: 9px;
         height: 1rem;
+    }
+
+    .global-error-heading {
+        font-size: 2rem;
     }
 }
 
