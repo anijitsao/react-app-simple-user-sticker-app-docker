@@ -3,6 +3,9 @@
 import { getAllUsers } from "services/db.service";
 import { verifyToken } from "utils/jwt.util";
 
+// revalidate cache
+// import { revalidatePath } from "next/cache";
+
 export async function fetchUsers(skipRecords = 0, token) {
   const decodedData = token && verifyToken(token);
   if (!token || decodedData.user !== "admin") {
@@ -16,5 +19,7 @@ export async function fetchUsers(skipRecords = 0, token) {
     // changing the _id field to string as Next JS expects it
     user._id = user._id.toString();
   });
+  // revalidate using Next JS Server actions
+  // revalidatePath("/")
   return users;
 }
