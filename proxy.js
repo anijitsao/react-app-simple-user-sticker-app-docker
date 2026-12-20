@@ -17,5 +17,5 @@ export function proxy(req) {
 }
 
 export const config = {
-  matcher: ["/api/users/:path*", "/users/:path*"],
+  matcher: ["/api/users/:path*"], // to stop an UI route add "/users/:path*"
 };

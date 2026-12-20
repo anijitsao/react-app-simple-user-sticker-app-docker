@@ -9,7 +9,7 @@ import UserCard from "./UserCard";
 import Authenticate from "./Authenticate";
 
 // Route Handler approach
-import { fetchData } from "utils/api.utils";
+import { fetchData } from "../../utils/api.utils";
 
 const UsersList = () => {
   // Initial state and its modifier function
