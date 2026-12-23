@@ -4,6 +4,7 @@ import {
   createConnectionToDB,
   closeConnectionToDB,
   selectDB,
+  convertToObjectId,
 } from "../utils/db.utils.js";
 
 // logger
@@ -37,5 +38,31 @@ const getAllUsers = async (skipRecords) => {
   }
 };
 
+// get user by id
+const getUserById = async (userId) => {
+  const dbClient = createConnectionToDB();
+
+  try {
+    const db = selectDB(dbClient);
+
+    // db call
+    const data = await db
+      .collection(COLLECTION_USER_STICKER)
+      .findOne(
+        { _id: convertToObjectId(userId) },
+        { projection: { name: 1, designation: 1, _id: 1 } },
+      );
+
+    let output = data;
+    console.log("user found", output);
+    return output;
+  } catch (error) {
+    logger.error(`${error.name}: ${error.message}`);
+    throw new Error(`${error.name}: ${error.message}`);
+  } finally {
+    await closeConnectionToDB(dbClient);
+  }
+};
+
 // exports
-export { getAllUsers };
+export { getAllUsers, getUserById };

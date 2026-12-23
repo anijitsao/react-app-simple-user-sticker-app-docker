@@ -10,6 +10,7 @@ import Authenticate from "./Authenticate";
 
 // Route Handler approach
 import { fetchData } from "../../utils/api.utils";
+import Link from "next/link";
 
 const UsersList = () => {
   // Initial state and its modifier function
@@ -98,7 +99,15 @@ const UsersList = () => {
       <Authenticate isAuthenticated={isAuthenticated} />
       {users?.length > 0
         ? users.map((user) => {
-            return <UserCard {...user} key={user._id} />;
+            return (
+              <Link
+                key={user._id}
+                href={`/users/${user._id}`}
+                className="link-item"
+              >
+                <UserCard {...user} />
+              </Link>
+            );
           })
         : loadingMessage}
     </section>

@@ -121,6 +121,19 @@ body {
     height: 2rem;
 }
 
+.user-container {
+    padding: 1rem;
+}
+
+.link-item {
+    text-decoration: none;
+    color: inherit;
+}
+
+.link-item:hover{
+    font-size: 105%;
+    color: var(--light-purple);
+}
 .authenticate-success {
     background-color: #ddf8de;
     color: #387838;
