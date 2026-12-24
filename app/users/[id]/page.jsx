@@ -1,47 +1,45 @@
-"use client";
-// Route Handler approach
-import { useState, useEffect } from "react";
-import { fetchData } from "../../utils/api.utils";
-import UserCard from "users/components/UserCard";
 import Link from "next/link";
+import UserCard from "users/components/UserCard";
+import { fetchUserById } from "actions/user.actions";
 
-export default function IndividualUserPage({ params }) {
-  const [user, setUser] = useState(null);
-  const [loadingMessage, setLoadingMessage] = useState(
-    "Loading user details...",
-  );
-  useEffect(() => {
-    const token = localStorage.getItem("jwt");
-    getUser(token);
-  }, []);
+export default async function IndividualUserPage({ params }) {
+  try {
+    const allParams = await params;
 
-  const getUser = async function (token) {
-    try {
-      const allParams = await params;
-      setLoadingMessage("Loading user details...");
-      // using Route Handler way
-      const result = await fetchData(`/users/${allParams.id}`, "GET", token);
-      if (!result.ok) {
-        const errorDetails = await result.json();
-        throw new Error(errorDetails?.error.message || result.statusText);
-      }
-      let response = await result.json();
-      if (!response?.data?.user) {
-        setLoadingMessage(`No user found with id ${allParams.id}`);
-      }
-      setUser(response.data.user);
-    } catch (err) {
-      console.log("Error", err);
-      setLoadingMessage(`${err.name}: ${err.message}`);
+    // check if the id is of correct format
+    const pattern = /^[a-z|0-9]{24}$/i;
+    if (!pattern.test(allParams.id)) {
+      throw {
+        name: "BSONError",
+        message:
+          "input must be a 24 character hex string, 12 byte Uint8Array, or an integer",
+      };
     }
-  };
-  return (
-    <div className="user-container">
-      <Link href="/users" className="link-item">
-        <i className="fa-solid fa-arrow-left-long arrow-icon"></i>
-        <br/>
-      </Link>
-      {user ? <UserCard {...user} /> : loadingMessage}
-    </div>
-  );
+    const result = await fetchUserById(allParams.id);
+
+    // catch the error if any
+    if (result.error) {
+      const { name, message } = result.error;
+      throw { name, message };
+    }
+    let user = result;
+    // console.log("User Details", user);
+    return (
+      <div className="user-container">
+        <Link href="/users" className="link-item">
+          <i className="fa-solid fa-arrow-left-long arrow-icon"></i>
+          <br />
+        </Link>
+        {user && <UserCard {...user} />}
+      </div>
+    );
+  } catch (err) {
+    console.log("Error", err);
+    let errorMsg = `${err.name}: ${err.message}`;
+    return (
+      <div className="user-container">
+        <p>{errorMsg}</p>
+      </div>
+    );
+  }
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { getAllUsers } from "services/db.service";
+import { getAllUsers, getUserById } from "services/db.service";
 import { verifyToken } from "utils/jwt.util";
 
 // revalidate cache
@@ -15,11 +15,25 @@ export async function fetchUsers(skipRecords = 0, token) {
     };
   }
   const users = await getAllUsers(skipRecords);
-  users.forEach(function (user) {
-    // changing the _id field to string as Next JS expects it
-    user._id = user._id.toString();
-  });
+  convertObjectIDToString(users);
   // revalidate using Next JS Server actions
   // revalidatePath("/")
   return users;
+}
+
+export async function fetchUserById(userId) {
+  const user = await getUserById(userId);
+  convertObjectIDToString(user);
+  return user;
+}
+
+function convertObjectIDToString(data) {
+  if (typeof data == "object") {
+    data._id = data._id.toString();
+  } else {
+    data.forEach(function (ele) {
+      // changing the _id field to string as Next JS expects it
+      ele._id = ele._id.toString();
+    });
+  }
 }

@@ -54,7 +54,11 @@ const getUserById = async (userId) => {
       );
 
     let output = data;
+
     console.log("user found", output);
+    if (!output) {
+      throw { name: "NotFoundError", message: "User not found" };
+    }
     return output;
   } catch (error) {
     logger.error(`${error.name}: ${error.message}`);
