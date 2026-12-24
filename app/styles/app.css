@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,700");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css");
 
 * {
     margin: 0;
@@ -20,8 +21,11 @@
 
     --light-purple: #ab14ab;
 
-    --light-red: #f02323;
-    --lighter-red: #e31a1a;
+    --light-red: #ce2424;
+    --lighter-red: #f8dde1;
+
+    --green: #387838;
+    --light-green: #ddf8de;
 
     --light-shadow: rgba(0, 0, 0, 0.4);
     --lighter-shadow: rgba(0, 0, 0, 0.2);
@@ -121,6 +125,18 @@ body {
     height: 2rem;
 }
 
+.authenticate-success {
+    background-color: var(--light-green);
+    color: var(--green);
+}
+
+.authenticate-failure {
+    color: var(--light-red);
+    background-color: var(--lighter-red);
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .user-container {
     padding: 1rem;
 }
@@ -130,20 +146,9 @@ body {
     color: inherit;
 }
 
-.link-item:hover{
+.link-item:hover {
     font-size: 105%;
     color: var(--light-purple);
-}
-.authenticate-success {
-    background-color: #ddf8de;
-    color: #387838;
-}
-
-.authenticate-failure {
-    color: #ce2424;
-    background-color: #f8dde1;
-    font-weight: bold;
-    cursor: pointer;
 }
 
 .error-message {
@@ -164,6 +169,10 @@ body {
 
 .global-error-heading {
     font-size: 3rem;
+}
+
+.arrow-icon {
+    margin: 1rem;
 }
 
 @media screen and (max-width: 500px) {

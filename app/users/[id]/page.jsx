@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { fetchData } from "../../utils/api.utils";
 import UserCard from "users/components/UserCard";
+import Link from "next/link";
 
 export default function IndividualUserPage({ params }) {
   const [user, setUser] = useState(null);
@@ -36,6 +37,10 @@ export default function IndividualUserPage({ params }) {
   };
   return (
     <div className="user-container">
+      <Link href="/users" className="link-item">
+        <i className="fa-solid fa-arrow-left-long arrow-icon"></i>
+        <br/>
+      </Link>
       {user ? <UserCard {...user} /> : loadingMessage}
     </div>
   );
