@@ -8,5 +8,5 @@ import Image from "next/image";
   For API delay please use separate useState() and loading icon/message
 */
 export default function Loading() {
-  <Image src="/loading.gif" alt="Loading" width={100} height={100} />;
+  return <Image src="/images/loading.gif" alt="Loading" width={100} height={100} />;
 }

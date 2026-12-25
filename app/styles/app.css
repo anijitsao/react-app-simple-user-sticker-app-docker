@@ -114,7 +114,7 @@ body {
     margin-top: 3px;
 }
 
-/* Authentication related*/
+/* Authentication related */
 .authenticate-button {
     justify-self: right;
     font-size: 15px;
@@ -137,8 +137,10 @@ body {
     cursor: pointer;
 }
 
+/* Individual user related */
 .user-container {
     padding: 1rem;
+    margin: 1rem;
 }
 
 .link-item {
@@ -151,8 +153,9 @@ body {
     color: var(--light-purple);
 }
 
+/* error.jsx page related */
 .error-message {
-    color: #d53636;
+    color: var(--light-red);
     padding: 1rem;
 }
 
@@ -161,6 +164,7 @@ body {
     justify-self: center;
 }
 
+/* global-error.jsx page related */
 .global-error-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -171,8 +175,9 @@ body {
     font-size: 3rem;
 }
 
+/* back arrow icon */
 .arrow-icon {
-    margin: 1rem;
+    margin: 1rem 0;
 }
 
 @media screen and (max-width: 500px) {

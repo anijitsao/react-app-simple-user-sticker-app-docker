@@ -7,7 +7,7 @@ export default async function IndividualUserPage({ params }) {
     const allParams = await params;
 
     // check if the id is of correct format
-    const pattern = /^[a-z|0-9]{24}$/i;
+    const pattern = /^[a-f0-9]{24}$/i;
     if (!pattern.test(allParams.id)) {
       throw {
         name: "BSONError",
@@ -38,6 +38,10 @@ export default async function IndividualUserPage({ params }) {
     let errorMsg = `${err.name}: ${err.message}`;
     return (
       <div className="user-container">
+        <Link href="/users" className="link-item">
+          <i className="fa-solid fa-arrow-left-long arrow-icon"></i>
+          <br />
+        </Link>
         <p>{errorMsg}</p>
       </div>
     );
