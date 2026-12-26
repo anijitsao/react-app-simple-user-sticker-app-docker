@@ -6,7 +6,7 @@ export default function Authenticate({ isAuthenticated }) {
       const url = `${process.env.NEXT_PUBLIC_BASE_URL_SERVICE}/authenticate`;
       const response = await fetch(url, {
         method: "POST",
-        cache: "no-cache", // prevent use of stale tokens through cache
+        cache: "no-store", // prevent use of stale tokens through cache
       });
 
       if (!response.ok) {

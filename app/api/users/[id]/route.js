@@ -5,7 +5,6 @@ import { sendResponse } from "utils/response.utils";
 export async function GET(req, context) {
   try {
     const pathParams = await context.params;
-    console.log("pararms", pathParams);
     const pattern = /^[a-z|0-9]{24}$/i;
     console.log("Is it id: ", pattern.test(pathParams.id));
     if (pattern.test(pathParams.id)) {

@@ -61,8 +61,9 @@ const getUserById = async (userId) => {
     }
     return output;
   } catch (error) {
-    logger.error(`${error.name}: ${error.message}`);
-    throw new Error(`${error.name}: ${error.message}`);
+    const { name, message } = error;
+    logger.error(`${name}: ${message}`);
+    throw { name, message };
   } finally {
     await closeConnectionToDB(dbClient);
   }

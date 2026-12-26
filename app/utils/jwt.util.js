@@ -25,3 +25,14 @@ export function extractToken(authHeader) {
   const token = authHeader.replace("Bearer ", "");
   return token;
 }
+
+export function verifyJWTAction(token) {
+  const decodedData = token && verifyToken(token);
+  if (!token || decodedData.user !== "admin") {
+    throw {
+      name: "JWTError",
+      status: 401,
+      message: "Token is Expired. Please Authenticate the user.",
+    };
+  }
+}

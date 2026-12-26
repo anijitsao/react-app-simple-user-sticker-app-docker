@@ -1,7 +1,7 @@
 "use server";
 
 import { getAllUsers, getUserById } from "services/db.service";
-import { verifyToken } from "utils/jwt.util";
+import { verifyJWTAction, verifyToken } from "utils/jwt.util";
 
 // revalidate cache
 // import { revalidatePath } from "next/cache";
@@ -21,7 +21,8 @@ export async function fetchUsers(skipRecords = 0, token) {
   return users;
 }
 
-export async function fetchUserById(userId) {
+export async function fetchUserById(userId, token) {
+  verifyJWTAction(token);
   const user = await getUserById(userId);
   convertObjectIDToString(user);
   return user;
