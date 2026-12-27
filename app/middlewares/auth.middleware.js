@@ -1,6 +1,5 @@
-import { NextResponse } from "next/server";
-import { extractToken, verifyToken } from "utils/jwt.util";
-import { sendResponse } from "utils/response.utils";
+import { extractToken, verifyToken } from "@/utils/jwt.util";
+import { sendResponse } from "@/utils/response.utils";
 export function JWTMiddleware(req) {
   const { UNAUTHORIZED_ERR, FORBIDDEN_ERR } = process.env;
   try {

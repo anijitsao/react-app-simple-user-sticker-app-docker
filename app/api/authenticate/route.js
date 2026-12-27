@@ -1,6 +1,6 @@
-import { sendResponse } from "utils/response.utils.js";
-import { generateToken } from "utils/jwt.util.js";
 import { cookies } from "next/headers";
+import { sendResponse } from "@/utils/response.utils.js";
+import { generateToken } from "@/utils/jwt.util.js";
 
 export async function POST() {
   const payload = { user: "admin" };

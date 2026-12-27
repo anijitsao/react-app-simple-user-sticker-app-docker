@@ -1,7 +1,7 @@
 import Link from "next/link";
-import UserCard from "users/components/UserCard";
-import { fetchUserById } from "actions/user.actions";
 import { cookies } from "next/headers";
+import UserCard from "@/users/components/UserCard";
+import { fetchUserById } from "@/actions/user.actions";
 
 export default async function IndividualUserPage({ params }) {
   try {

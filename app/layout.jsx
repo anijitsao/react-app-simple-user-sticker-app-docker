@@ -1,7 +1,7 @@
-import Title from "components/Title";
+import Title from "@/components/Title";
 
 // css
-import "./styles/app.css";
+import "@/styles/app.css";
 
 export const metadata = {
   title: "Simple User Sticker",

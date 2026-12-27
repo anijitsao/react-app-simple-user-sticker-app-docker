@@ -5,10 +5,15 @@ import {
   closeConnectionToDB,
   selectDB,
   convertToObjectId,
-} from "../utils/db.utils.js";
+} from "@/utils/db.utils.js";
 
-// logger
-import { logger } from "../utils/logs.utils.js";
+// logger import as older relative path ../ style
+// import { logger } from "../utils/logs.utils.js";
+
+// logger import using Next JS @/ style
+import { logger } from "@/utils/logs.utils.js";
+
+
 
 const { COLLECTION_USER_STICKER, SUCCESS, SERVER_ERR, RECORDS_LIMIT_TO_FETCH } =
   process.env;

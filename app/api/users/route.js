@@ -1,4 +1,4 @@
-import { sendResponse } from "utils/response.utils";
+import { sendResponse } from "@/utils/response.utils";
 
 // server functions or Route Handlers in Next JS
 export function GET(req) {

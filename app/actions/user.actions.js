@@ -1,7 +1,7 @@
 "use server";
 
-import { getAllUsers, getUserById } from "services/db.service";
-import { verifyJWTAction, verifyToken } from "utils/jwt.util";
+import { getAllUsers, getUserById } from "@/services/db.service";
+import { verifyJWTAction, verifyToken } from "@/utils/jwt.util";
 
 // revalidate cache
 // import { revalidatePath } from "next/cache";

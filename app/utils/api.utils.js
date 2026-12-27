@@ -1,4 +1,4 @@
-export async function fetchData(url, method, token, cache = "no-cache", data) {
+export async function fetchData(url, method, token, cache = "no-store", data) {
   url = `${process.env.NEXT_PUBLIC_BASE_URL_SERVICE}${url}`;
   let config = {
     method,
