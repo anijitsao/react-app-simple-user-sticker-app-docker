@@ -13,8 +13,6 @@ import {
 // logger import using Next JS @/ style
 import { logger } from "@/utils/logs.utils.js";
 
-
-
 const { COLLECTION_USER_STICKER, SUCCESS, SERVER_ERR, RECORDS_LIMIT_TO_FETCH } =
   process.env;
 
@@ -58,7 +56,7 @@ const getUserById = async (userId) => {
         { projection: { name: 1, designation: 1, _id: 1 } },
       );
 
-    let output = data;
+    let output = data ? { ...data, _id: String(data._id) } : null;
 
     console.log("user found", output);
     if (!output) {
