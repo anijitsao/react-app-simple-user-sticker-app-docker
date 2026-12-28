@@ -20,16 +20,15 @@ const UsersList = () => {
   });
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [loadingMessage, setLoadingMessage] = useState("Loading users...");
 
   // when the component is mounted get all users from back end
   useEffect(() => {
-    const token = localStorage.getItem("jwt");
+    // const token = localStorage.getItem("jwt");
     // JWT tokens are sent through Browser HTTPOnly cookies.
     // we don't need the localStorage
     getAllUsers();
-    setIsAuthenticated(Boolean(token));
   }, [currentIndex]);
 
   // get all the users
@@ -55,6 +54,7 @@ const UsersList = () => {
           throw new Error(response.message);
         }
 
+        setIsAuthenticated(true);
         // use call back style to stop the stale state problems
         setUserData(function (prevState) {
           return {

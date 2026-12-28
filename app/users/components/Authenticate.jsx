@@ -13,8 +13,6 @@ export default function Authenticate({ isAuthenticated }) {
         throw new Error("Unable to fetch token");
       }
 
-      const { data } = await response.json();
-      localStorage.setItem("jwt", data.token);
       location.reload();
     } catch (err) {
       console.log("Error while fetching JWT", err);

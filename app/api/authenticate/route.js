@@ -11,5 +11,5 @@ export async function POST() {
     sameSite: "lax",
     path: "/",
   });
-  return sendResponse(process.env.SUCCESS, { data: { token } });
+  return sendResponse(process.env.SUCCESS, { data: { message: "success" } });
 }

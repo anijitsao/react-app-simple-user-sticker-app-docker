@@ -6,7 +6,7 @@ export async function fetchData(url, method, token, cache = "no-store", data) {
     cache, // Next JS supports no-store, force-cache and {next: {revalidate:60}}
     headers: {
       "content-type": "application/json",
-      authorization: `Bearer ${token || ""}`,
+      // authorization: `Bearer ${token || ""}`,
     },
   };
 
