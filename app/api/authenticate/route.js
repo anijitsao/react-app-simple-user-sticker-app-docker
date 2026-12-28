@@ -10,6 +10,7 @@ export async function POST() {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
+    maxAge: 60 * 15 // 15 min
   });
   return sendResponse(process.env.SUCCESS, { data: { message: "success" } });
 }
