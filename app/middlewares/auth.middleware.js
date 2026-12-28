@@ -1,17 +1,21 @@
-import { extractToken, verifyToken } from "@/utils/jwt.util";
+import { cookies } from "next/headers";
+import { verifyToken } from "@/utils/jwt.util";
 import { sendResponse } from "@/utils/response.utils";
-export function JWTMiddleware(req) {
+
+export async function JWTMiddleware(req) {
   const { UNAUTHORIZED_ERR, FORBIDDEN_ERR } = process.env;
   try {
-    const authHeader = req.headers.get("authorization");
-    if (!authHeader) {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+
+    if (!token) {
       return sendResponse(UNAUTHORIZED_ERR, {
         error: {
           message: `JWTError: Token is Expired. Please Authenticate the user`,
         },
       });
     }
-    const token = extractToken(authHeader);
+    // const token = extractToken(authHeader);
     const decoded = verifyToken(token);
     if (decoded?.user !== "admin") {
       return sendResponse(FORBIDDEN_ERR, {

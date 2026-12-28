@@ -26,19 +26,21 @@ const UsersList = () => {
   // when the component is mounted get all users from back end
   useEffect(() => {
     const token = localStorage.getItem("jwt");
-    getAllUsers(token);
+    // JWT tokens are sent through Browser HTTPOnly cookies.
+    // we don't need the localStorage
+    getAllUsers();
     setIsAuthenticated(Boolean(token));
   }, [currentIndex]);
 
   // get all the users
-  const getAllUsers = async (token) => {
+  const getAllUsers = async () => {
     try {
       if (!userData.allUsersFetched) {
         // uncomment the following line and its import at top for using Server Actions
         // const response = await fetchUsers(currentIndex, token);
 
         // using Route Handler way
-        const result = await fetchData(`/users/${currentIndex}`, "GET", token);
+        const result = await fetchData(`/users/${currentIndex}`, "GET");
         if (!result.ok) {
           const errorDetails = await result.json();
           throw new Error(errorDetails?.error.message || result.statusText);

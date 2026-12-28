@@ -1,13 +1,13 @@
-import { JWTMiddleware } from "./app/middlewares/auth.middleware";
 import { NextResponse } from "next/server";
+import { JWTMiddleware } from "@/middlewares/auth.middleware";
 
-export function proxy(req) {
+export async function proxy(req) {
   /**
    *
    * For multiple middlewares import and use them in this single proxy() function
    * As Next JS doesn't support multiple middlewares like Express JS app.use()
    */
-  const authResponse = JWTMiddleware(req);
+  const authResponse = await JWTMiddleware(req);
   if (authResponse) {
     return authResponse;
   }
